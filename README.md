@@ -1,5 +1,5 @@
 # MAE 435 · Go2 jump control experiments
-This folder contains the Python analysis, references and results for *PD-Based Closed-Loop Trajectory Tracking Control for Quadruped Jumping*. It can be extracted under the project repository as a self-contained folder.
+This folder contains the Python analysis, references and results for *PD-Based closed-Loop Trajectory Tracking Control for Quadruped Jumping*. It can be extracted under the project repository as a self-contained folder.
 
 ## Reproduce the simulations and plots
 From the extracted folder, with Python 3.12 in a virtual environment, run:
@@ -26,6 +26,23 @@ python render_comparison.py
 ```
 
 The media scripts need working OpenGL and the supplied Go2 visual meshes. On a headless Linux computer they request EGL. The experiments can use the original collision and inertial model without loading the visual meshes.
+
+## Simulation Results & Comparison
+
+### Forward Jump Simulation
+
+Unitree Go2 forward jump simulation in MuJoCo with
+closed-loop PD tracking and feedforward torque.
+
+**Playback speed:** 0.25× (slow motion)
+
+
+### Controller Performance Comparison
+
+<p align="center">
+  <img src="./simulation-results/go2-forward-jump-comparison-0.25x.gif" width="800">
+</p>
+
 
 ## Files and units
 - `data/reference_045.npz` and `data/reference_065.npz` contain optimized knot values, limits and phase information. Record spacing is 0.02 s.
