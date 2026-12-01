@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="go2">
+  <material name="metal">
+    <color rgba="0.9 0.95 0.95 1" />
+  </material>
+  <material name="black">
+    <color rgba="0 0 0 1" />
+  </material>
+  <material name="white">
+    <color rgba="1 1 1 1" />
+  </material>
+  <material name="gray">
+    <color rgba="0.671705 0.692426 0.774270 1" />
+  </material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.021112 0 -0.005366" rpy="0 0 0" />
+      <mass value="6.921" />
+      <inertia ixx="0.02448001076845712" ixy="0.00012165981636169433" ixz="0.0014848088689877297" iyy="0.09807699118620111" iyz="-3.1200472825479954e-05" izz="0.1070001980453418" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3762 0.0935 0.114" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.285 0 0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.09" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.293 0 -0.06" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.047" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="-0.0054 0.00194 -0.000105" rpy="0 0 0" />
+      <mass value="0.678" />
+      <inertia ixx="0.000479999841864893" ixy="-3.010076696263045e-06" ixz="1.1099486388490804e-06" iyy="0.0008840004917065922" iyz="-1.4200337819249845e-06" izz="0.0005959996664285155" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0.08 0" rpy="1.570796326794896 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="FL_hip" />
+    <origin xyz="0.1934 0.0465 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="-0.00374 -0.0223 -0.0327" rpy="0 0 0" />
+      <mass value="1.152" />
+      <inertia ixx="0.005840003381089966" ixy="8.719995117917659e-05" ixz="-0.0002890007165841477" iyy="0.005800003393104015" iyz="0.0008080003950198986" izz="0.001030000225806019" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="-0 1.570796326794897 0" />
+      <geometry>
+        <box size="0.213 0.0245 0.034" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_thigh_joint" type="revolute">
+    <parent link="FL_hip" />
+    <child link="FL_thigh" />
+    <origin xyz="0 0.0955 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.00629595 -0.000622121 -0.141417" rpy="0 0 0" />
+      <mass value="0.241352" />
+      <inertia ixx="0.0014635374889026556" ixy="2.1754499065181213e-07" ixz="5.966814216748572e-06" iyy="0.0014899928816811507" iyz="1.2247868798511454e-05" izz="5.3269329416194654e-05" />
+    </inertial>
+    <collision>
+      <origin xyz="0.008 0 -0.06" rpy="0 -0.2099995725478581 0" />
+      <geometry>
+        <cylinder radius="0.012" length="0.12" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.148" rpy="0 0.04999998398433436 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.065" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.002 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_calf_joint" type="revolute">
+    <parent link="FL_thigh" />
+    <child link="FL_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="-0.0054 -0.00194 -0.000105" rpy="0 0 0" />
+      <mass value="0.678" />
+      <inertia ixx="0.000479999841864893" ixy="3.0100766962630206e-06" ixz="1.109948638849067e-06" iyy="0.0008840004917065922" iyz="1.4200337819249845e-06" izz="0.0005959996664285155" />
+    </inertial>
+    <collision>
+      <origin xyz="0 -0.08 0" rpy="1.570796326794896 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="FR_hip" />
+    <origin xyz="0.1934 -0.0465 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="-0.00374 0.0223 -0.0327" rpy="0 0 0" />
+      <mass value="1.152" />
+      <inertia ixx="0.005840003381089966" ixy="-8.719995117917732e-05" ixz="-0.0002890007165841476" iyy="0.005800003393104015" iyz="-0.0008080003950198985" izz="0.0010300002258060192" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="-0 1.570796326794897 0" />
+      <geometry>
+        <box size="0.213 0.0245 0.034" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_thigh_joint" type="revolute">
+    <parent link="FR_hip" />
+    <child link="FR_thigh" />
+    <origin xyz="0 -0.0955 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.00629595 0.000622121 -0.141417" rpy="0 0 0" />
+      <mass value="0.241352" />
+      <inertia ixx="0.0014635374889026556" ixy="-2.1754499065181213e-07" ixz="5.966814216748572e-06" iyy="0.0014899928816811507" iyz="-1.2247868798511454e-05" izz="5.3269329416194654e-05" />
+    </inertial>
+    <collision>
+      <origin xyz="0.01 0 -0.06" rpy="0 -0.1999999998732132 0" />
+      <geometry>
+        <cylinder radius="0.013" length="0.12" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.148" rpy="0 0.04999998398433436 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.065" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.002 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_calf_joint" type="revolute">
+    <parent link="FR_thigh" />
+    <child link="FR_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="RL_hip">
+    <inertial>
+      <origin xyz="0.0054 0.00194 -0.000105" rpy="0 0 0" />
+      <mass value="0.678" />
+      <inertia ixx="0.000479999841864893" ixy="3.0100766962630198e-06" ixz="-1.1099486388490804e-06" iyy="0.0008840004917065922" iyz="-1.420033781924968e-06" izz="0.0005959996664285155" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0.08 0" rpy="1.570796326794896 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="RL_hip" />
+    <origin xyz="-0.1934 0.0465 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="RL_thigh">
+    <inertial>
+      <origin xyz="-0.00374 -0.0223 -0.0327" rpy="0 0 0" />
+      <mass value="1.152" />
+      <inertia ixx="0.005840003381089966" ixy="8.719995117917659e-05" ixz="-0.0002890007165841477" iyy="0.005800003393104015" iyz="0.0008080003950198986" izz="0.001030000225806019" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="-0 1.570796326794897 0" />
+      <geometry>
+        <box size="0.213 0.0245 0.034" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_thigh_joint" type="revolute">
+    <parent link="RL_hip" />
+    <child link="RL_thigh" />
+    <origin xyz="0 0.0955 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="RL_calf">
+    <inertial>
+      <origin xyz="0.00629595 -0.000622121 -0.141417" rpy="0 0 0" />
+      <mass value="0.241352" />
+      <inertia ixx="0.0014635374889026556" ixy="2.1754499065181213e-07" ixz="5.966814216748572e-06" iyy="0.0014899928816811507" iyz="1.2247868798511454e-05" izz="5.3269329416194654e-05" />
+    </inertial>
+    <collision>
+      <origin xyz="0.01 0 -0.06" rpy="0 -0.1999999998732132 0" />
+      <geometry>
+        <cylinder radius="0.013" length="0.12" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.148" rpy="0 0.04999998398433436 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.065" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.002 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_calf_joint" type="revolute">
+    <parent link="RL_thigh" />
+    <child link="RL_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="RR_hip">
+    <inertial>
+      <origin xyz="0.0054 -0.00194 -0.000105" rpy="0 0 0" />
+      <mass value="0.678" />
+      <inertia ixx="0.000479999841864893" ixy="-3.010076696262995e-06" ixz="-1.1099486388490804e-06" iyy="0.0008840004917065922" iyz="1.420033781924968e-06" izz="0.0005959996664285155" />
+    </inertial>
+    <collision>
+      <origin xyz="0 -0.08 0" rpy="1.570796326794896 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_hip_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="RR_hip" />
+    <origin xyz="-0.1934 -0.0465 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="RR_thigh">
+    <inertial>
+      <origin xyz="-0.00374 0.0223 -0.0327" rpy="0 0 0" />
+      <mass value="1.152" />
+      <inertia ixx="0.005840003381089966" ixy="-8.719995117917732e-05" ixz="-0.0002890007165841476" iyy="0.005800003393104015" iyz="-0.0008080003950198985" izz="0.0010300002258060192" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="-0 1.570796326794897 0" />
+      <geometry>
+        <box size="0.213 0.0245 0.034" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_thigh_joint" type="revolute">
+    <parent link="RR_hip" />
+    <child link="RR_thigh" />
+    <origin xyz="0 -0.0955 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="RR_calf">
+    <inertial>
+      <origin xyz="0.00629595 0.000622121 -0.141417" rpy="0 0 0" />
+      <mass value="0.241352" />
+      <inertia ixx="0.0014635374889026556" ixy="-2.1754499065181213e-07" ixz="5.966814216748572e-06" iyy="0.0014899928816811507" iyz="-1.2247868798511454e-05" izz="5.3269329416194654e-05" />
+    </inertial>
+    <collision>
+      <origin xyz="0.01 0 -0.06" rpy="0 -0.1999999998732132 0" />
+      <geometry>
+        <cylinder radius="0.013" length="0.12" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.148" rpy="0 0.04999998398433436 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.065" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.002 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_calf_joint" type="revolute">
+    <parent link="RR_thigh" />
+    <child link="RR_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="10" />
+    <dynamics damping="0.1" friction="0.2" />
+  </joint>
+  <link name="FL_foot" />
+  <joint name="FL_foot_fixed" type="fixed">
+    <parent link="FL_calf" />
+    <child link="FL_foot" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+  <link name="FR_foot" />
+  <joint name="FR_foot_fixed" type="fixed">
+    <parent link="FR_calf" />
+    <child link="FR_foot" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+  <link name="RL_foot" />
+  <joint name="RL_foot_fixed" type="fixed">
+    <parent link="RL_calf" />
+    <child link="RL_foot" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+  <link name="RR_foot" />
+  <joint name="RR_foot_fixed" type="fixed">
+    <parent link="RR_calf" />
+    <child link="RR_foot" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+</robot>
