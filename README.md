@@ -37,6 +37,9 @@ closed-loop PD tracking and feedforward torque.
 **Playback speed:** 0.25× (slow motion)
 
 
+https://github.com/user-attachments/assets/ff609dea-5d63-4038-8459-96cc414e0678
+
+
 ### Controller Performance Comparison
 
 <p align="center">
