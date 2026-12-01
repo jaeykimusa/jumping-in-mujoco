@@ -1,3 +1,0 @@
-[submodule "models/robot-description"]
-	path = models/robot-description
-	url = git@github.com:jaeykimusa/robot_description.git
